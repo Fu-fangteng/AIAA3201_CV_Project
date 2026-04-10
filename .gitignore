@@ -1,0 +1,21 @@
+# Data
+data/
+
+# Checkpoints
+checkpoints/
+
+# Outputs
+outputs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pth
+*.egg-info/
+.env
+
+# macOS
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/

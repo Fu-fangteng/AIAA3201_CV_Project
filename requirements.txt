@@ -1,0 +1,10 @@
+torch
+torchvision
+torchaudio
+opencv-python
+scikit-image
+numpy
+matplotlib
+tqdm
+pytorch-msssim
+lpips
