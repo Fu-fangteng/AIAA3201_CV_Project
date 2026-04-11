@@ -33,7 +33,7 @@ sys.path.insert(0, str(Path(__file__).parent / "src"))
 
 from data_utils import get_clips, load_lr_frames, load_input_frames, load_target
 from interpolation import upscale_bicubic, upscale_lanczos
-from metrics import compute_psnr, compute_ssim, compute_lpips
+from metrics import compute_psnr, compute_ssim, compute_lpips, compute_fid_from_frames
 from temporal_fusion import temporal_average
 from srcnn import SRCNN
 
@@ -83,7 +83,8 @@ def srcnn_infer(input_frame_rgb: np.ndarray, model, device) -> np.ndarray:
 
 def evaluate_all(data_root: str, max_clips: int = 100, eval_offset: int = 500,
                  srcnn_ckpt: str = "checkpoints/srcnn_best.pth",
-                 use_lpips: bool = True):
+                 use_lpips: bool = True,
+                 use_fid: bool = True):
 
     clips = get_clips(data_root, max_clips=max_clips, offset=eval_offset)
     if not clips:
@@ -96,6 +97,7 @@ def evaluate_all(data_root: str, max_clips: int = 100, eval_offset: int = 500,
     srcnn_model, srcnn_device = load_srcnn_model(srcnn_ckpt)
     methods = ["bicubic", "lanczos", "temporal"] + (["srcnn"] if srcnn_model else [])
     results = {m: {"psnr": [], "ssim": [], "lpips": []} for m in methods}
+    fid_frames = {m: {"hr": [], "pred": []} for m in methods}
 
     for clip in tqdm(clips, desc="Clips"):
         try:
@@ -119,6 +121,9 @@ def evaluate_all(data_root: str, max_clips: int = 100, eval_offset: int = 500,
             results[method]["ssim"].append(compute_ssim(hr, pred))
             if use_lpips:
                 results[method]["lpips"].append(compute_lpips(hr, pred))
+            if use_fid:
+                fid_frames[method]["hr"].append(hr)
+                fid_frames[method]["pred"].append(pred)
 
     # ---- Print table ----
     sep = "=" * 64
@@ -128,6 +133,8 @@ def evaluate_all(data_root: str, max_clips: int = 100, eval_offset: int = 500,
     header = f"{'Method':<12} | {'PSNR (dB)':>10} | {'SSIM':>8}"
     if use_lpips:
         header += f" | {'LPIPS↓':>8}"
+    if use_fid:
+        header += f" | {'FID↓':>8}"
     print(header)
     print("-" * len(header))
 
@@ -142,6 +149,13 @@ def evaluate_all(data_root: str, max_clips: int = 100, eval_offset: int = 500,
             lp = np.mean(r["lpips"])
             row["lpips"] = f"{lp:.4f}"
             line += f" | {lp:>8.4f}"
+        if use_fid and fid_frames[method]["hr"]:
+            fid = compute_fid_from_frames(
+                fid_frames[method]["hr"],
+                fid_frames[method]["pred"],
+            )
+            row["fid"] = f"{fid:.4f}"
+            line += f" | {fid:>8.4f}"
         print(line)
         rows.append(row)
 
@@ -151,7 +165,11 @@ def evaluate_all(data_root: str, max_clips: int = 100, eval_offset: int = 500,
     out_dir = Path("outputs")
     out_dir.mkdir(exist_ok=True)
     csv_path = out_dir / "results.csv"
-    fieldnames = ["method", "psnr", "ssim"] + (["lpips"] if use_lpips else [])
+    fieldnames = ["method", "psnr", "ssim"]
+    if use_lpips:
+        fieldnames.append("lpips")
+    if use_fid:
+        fieldnames.append("fid")
     with open(csv_path, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
         writer.writeheader()
@@ -167,6 +185,7 @@ if __name__ == "__main__":
                         help="Skip first N clips (reserved for training)")
     parser.add_argument("--srcnn_ckpt", default="checkpoints/srcnn_best.pth")
     parser.add_argument("--no_lpips", action="store_true")
+    parser.add_argument("--no_fid", action="store_true")
     args = parser.parse_args()
 
     evaluate_all(
@@ -175,4 +194,5 @@ if __name__ == "__main__":
         eval_offset=args.eval_offset,
         srcnn_ckpt=args.srcnn_ckpt,
         use_lpips=not args.no_lpips,
+        use_fid=not args.no_fid,
     )

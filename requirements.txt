@@ -3,6 +3,7 @@ torchvision
 torchaudio
 opencv-python
 scikit-image
+scipy
 numpy
 matplotlib
 tqdm

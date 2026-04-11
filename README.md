@@ -12,7 +12,8 @@ vsr_project/
 │   ├── srcnn.py            # SRCNN model + patch dataset
 │   ├── train_srcnn.py      # Training script (MPS / CUDA / CPU)
 │   ├── temporal_fusion.py  # Multi-frame weighted averaging
-│   └── metrics.py          # PSNR, SSIM, LPIPS
+│   ├── metrics.py          # PSNR, SSIM, LPIPS
+│   └── video_processing/   # mp4/mov ↔ frame conversion helpers
 ├── evaluate.py             # Unified evaluation script
 ├── requirements.txt
 └── README.md
@@ -38,6 +39,47 @@ data/vimeo_super_resolution_test/
   ├── input/            # Bicubic 4x upscaled (256×448)
   ├── target/           # HR ground truth, center frame only (256×448)
   └── sep_testlist.txt
+```
+
+## Video I/O
+
+The baseline methods operate on extracted image frames. Use these helpers when starting from
+an `.mp4` or `.mov` video, or when turning processed frames back into a video file.
+
+```bash
+python -m src.video_processing.video_io extract \
+    --video data/input.mp4 \
+    --out_dir data/input_frames
+
+python -m src.video_processing.video_io assemble \
+    --frames_dir outputs/upscaled_frames \
+    --out_video outputs/upscaled.mp4 \
+    --metadata data/input_frames/metadata.json
+```
+
+## Frame-folder Evaluation
+
+Evaluate restored frames against reference frames with PSNR, SSIM, LPIPS, FID, and tLPIPS:
+
+```bash
+python src/evaluate_frame_folder.py \
+    --reference data/Wild/1high_frames \
+    --pred bicubic=outputs/Wild/1low_bicubic_frames \
+    --pred lanczos=outputs/Wild/1low_lanczos_frames \
+    --pred temporal=outputs/Wild/1low_temporal_frames \
+    --pred temporal_unsharp=outputs/Wild/1low_temporal_unsharp_frames \
+    --output_csv outputs/Wild/1low_metrics.csv
+```
+
+Generate qualitative comparison grids:
+
+```bash
+python src/make_qualitative_grid.py \
+    --reference data/Wild/1high_frames \
+    --pred bicubic=outputs/Wild/1low_bicubic_frames \
+    --pred lanczos=outputs/Wild/1low_lanczos_frames \
+    --pred temporal=outputs/Wild/1low_temporal_frames \
+    --output_dir outputs/Wild/qualitative_1low
 ```
 
 ## Part 1 — Hand-crafted Baseline
