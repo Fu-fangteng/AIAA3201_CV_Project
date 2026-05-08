@@ -1,16 +1,15 @@
-# Data
+# Data (too large for GitHub)
 data/
+data.tar.gz
+vsr_download.tar.gz
 
-# Checkpoints
+# Checkpoints (too large for GitHub - send separately)
 checkpoints/
-
-# Outputs
-outputs/
+*.pth
 
 # Python
 __pycache__/
 *.py[cod]
-*.pth
 *.egg-info/
 .env
 

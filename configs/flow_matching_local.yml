@@ -1,0 +1,13 @@
+data_root: data/vimeo_super_resolution_test
+max_clips: 50
+patch_size: 32
+patches_per_frame: 4
+batch_size: 4
+epochs: 1
+max_steps_per_epoch: 200
+lr: 2.0e-4
+use_lpips: false
+use_amp: false
+lr_cosine_decay: false
+save_every: 1
+ckpt_dir: checkpoints

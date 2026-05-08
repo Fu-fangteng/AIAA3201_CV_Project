@@ -1,0 +1,11 @@
+vimeo_root: data/vimeo_septuplet
+split_file: data/vimeo_septuplet/sep_trainlist.txt
+pretrained_ckpt: checkpoints/basicvsrpp_pretrained.pth
+epochs: 1
+batch_size: 2
+lr: 1.0e-5
+patch_size: 64
+max_clips: 10
+use_lpips: false
+save_every: 1
+ckpt_dir: checkpoints

@@ -1,0 +1,15 @@
+data_root: data/vimeo_super_resolution_test
+patch_size: 64
+patches_per_frame: 8
+batch_size: 32
+epochs: 50
+lr: 2.0e-4
+lr_min: 1.0e-5
+grad_clip: 1.0
+use_lpips: true
+use_amp: true
+lr_cosine_decay: true
+save_every: 10
+ckpt_dir: checkpoints
+early_stopping_patience: 8
+early_stopping_min_delta: 1.0e-4
