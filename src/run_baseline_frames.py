@@ -2,9 +2,8 @@
 Run Part 1 baselines on an extracted frame folder.
 
 Video I/O is intentionally separate:
-  1. src.video_processing.video_io extract  -> video to frames
-  2. this script                           -> frames to baseline frames
-  3. src.video_processing.video_io assemble -> frames to video
+  1. this script                           -> frames to baseline frames
+  2. src.video_processing.video_io assemble -> frames to video
 """
 
 import argparse
