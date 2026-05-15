@@ -29,7 +29,12 @@ def build_realesrgan(model_path: str = None, device: torch.device = None):
     )
 
     if model_path is None:
-        model_path = "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth"
+        raise FileNotFoundError(
+            "Real-ESRGAN checkpoint path is required. Download RealESRGAN_x4plus.pth "
+            "to checkpoints/external/realesrgan/ and pass that local path explicitly."
+        )
+    if str(model_path).startswith(("http://", "https://")):
+        raise ValueError("Use an explicit local Real-ESRGAN checkpoint path, not a URL.")
 
     upsampler = RealESRGANer(
         scale=4,

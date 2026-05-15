@@ -1,0 +1,8 @@
+metrics:
+  crop_border: 8
+  bootstrap_samples: 10000
+  fid_internal: true
+  fid_batch_size: 16
+  lpips_net: alex
+notes:
+  fid: FID-50/FID-80 are internal small-sample diagnostics only.

@@ -9,8 +9,8 @@ The OpenMMLab checkpoint has two structural differences vs basicsr 1.4.2:
 
 Usage (run on HPC in vsr_project/ directory):
     python src/basicvsrpp/fix_checkpoint.py \
-        --src checkpoints/basicvsrpp_pretrained.pth \
-        --dst checkpoints/basicvsrpp_pretrained_fixed.pth
+        --src checkpoints/basicvsrpp_vimeo90k_bi.pth \
+        --dst checkpoints/basicvsrpp_vimeo90k_bi_fixed.pth
 """
 import argparse
 import re

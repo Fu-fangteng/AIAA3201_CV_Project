@@ -1,0 +1,41 @@
+{
+  "data_root": "data/vimeo_super_resolution_test",
+  "source_count": 7824,
+  "splits": {
+    "train": {
+      "offset": 0,
+      "requested": 900,
+      "raw_count": 900,
+      "valid_count": 900,
+      "file": "extensions/focusvsr/splits/vimeo_train_900.txt"
+    },
+    "val": {
+      "offset": 900,
+      "requested": 50,
+      "raw_count": 50,
+      "valid_count": 50,
+      "file": "extensions/focusvsr/splits/vimeo_val_50.txt"
+    },
+    "test": {
+      "offset": 950,
+      "requested": 50,
+      "raw_count": 50,
+      "valid_count": 50,
+      "file": "extensions/focusvsr/splits/vimeo_test_50.txt"
+    },
+    "smoke": {
+      "offset": 950,
+      "requested": 8,
+      "raw_count": 8,
+      "valid_count": 8,
+      "file": "extensions/focusvsr/splits/vimeo_smoke_8.txt"
+    },
+    "legacy500_test100": {
+      "offset": 500,
+      "requested": 100,
+      "raw_count": 100,
+      "valid_count": 100,
+      "file": "extensions/focusvsr/splits/vimeo_legacy500_test100.txt"
+    }
+  }
+}

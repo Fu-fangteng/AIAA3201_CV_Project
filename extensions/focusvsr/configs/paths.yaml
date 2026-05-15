@@ -1,0 +1,7 @@
+repo_root: .
+data_root: data/vimeo_super_resolution_test
+splits_dir: extensions/focusvsr/splits
+runs_dir: extensions/focusvsr/runs
+basicvsrpp_ckpt: checkpoints/basicvsrpp_vimeo90k_bi_fixed.pth
+cfm_clean_ckpt: extensions/focusvsr/runs/checkpoints/cfm_clean/cfm_best.pth
+realesrgan_model: checkpoints/external/realesrgan/RealESRGAN_x4plus.pth

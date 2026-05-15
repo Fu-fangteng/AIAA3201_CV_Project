@@ -1,0 +1,24 @@
+candidates:
+  basicvsrpp:
+    type: video_backbone
+    checkpoint: checkpoints/basicvsrpp_vimeo90k_bi_fixed.pth
+    required_checkpoint_note: Official OpenMMLab Vimeo90K-BI checkpoint, converted with src/basicvsrpp/fix_checkpoint.py.
+  realesrgan:
+    type: image_sr
+    checkpoint: checkpoints/external/realesrgan/RealESRGAN_x4plus.pth
+    download_policy: never_silent
+  cfm_clean:
+    type: image_sr
+    checkpoint: extensions/focusvsr/runs/checkpoints/cfm_clean/cfm_best.pth
+    role: ablation_only
+  oftsr:
+    type: external_flow_sr
+    repo: third_party/OFTSR
+    checkpoint: checkpoints/external/oftsr/sr_bicubic-sf4-guided_unet-sigma0.2-bs32-loss_l1-lr1e-05-distil-v_boot-solver_rk2_0.5-dt0.05-w_distil_1.0-w_bound_0.1-w_align_0.01-DIV2K_DIS-checkpoint_5.pth
+    enabled: blocked_pending_direct_lr_inference_adapter
+    download_policy: never_silent
+  fluxsr:
+    type: external_diffusion_or_flow_sr
+    checkpoint: checkpoints/external/fluxsr
+    enabled: blocked_official_pretrained_not_released
+    download_policy: never_silent

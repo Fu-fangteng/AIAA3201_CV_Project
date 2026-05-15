@@ -1,0 +1,22 @@
+data_root: data/vimeo_super_resolution_test
+splits:
+  train: extensions/focusvsr/splits/vimeo_train_900.txt
+  val: extensions/focusvsr/splits/vimeo_val_50.txt
+  test: extensions/focusvsr/splits/vimeo_test_50.txt
+  smoke: extensions/focusvsr/splits/vimeo_smoke_8.txt
+backbone:
+  name: basicvsrpp
+  checkpoint: checkpoints/basicvsrpp_vimeo90k_bi_fixed.pth
+  checkpoint_status: confirmed_vimeo90k_bi_fixed_checkpoint
+candidates:
+  fidelity: [realesrgan]
+  ablation: [cfm_clean, realesrgan]
+fusion:
+  detail_sigma: 1.1
+  tau_y: 0.0392156863
+  beta: 1.0
+  max_alpha: 0.5
+  chroma_weight: 0.0
+risk_head:
+  checkpoint: checkpoints/focusvsr_risk_lap_realesrgan_best.pth
+  enabled: true
